@@ -30,5 +30,73 @@ Captura de pantalla del futuro del planeta
 
 
 
+## Configuración del entorno
 
+Para la configuración del entorno de desarrollo se utilizó Python junto con el framework Flask. Se creó un entorno virtual con el objetivo de aislar las dependencias del proyecto y evitar conflictos con otras aplicaciones del sistema.
 
+## Pasos realizados:
+
+1.- Se verificó que Python estuviera instalado correctamente.
+
+2.- Se creó un entorno virtual usando python -m venv venv.
+
+3.- Se activó el entorno virtual con venv\Scripts\activate.
+
+4.- Se instaló Flask mediante el comando pip install flask.
+
+5.- Se validó la instalación ejecutando una aplicación básica de Flask.
+
+Esto permitió trabajar en un entorno controlado y seguro para el desarrollo de la aplicación web.
+
+## La estructura del proyecto
+
+El proyecto se organizó siguiendo la estructura recomendada por Flask, separando la lógica del backend, las vistas y los archivos estáticos. La estructura principal del proyecto es la siguiente:
+
+- app.py: Archivo principal donde se inicializa la aplicación y se definen las rutas.
+
+- templates/: Carpeta que contiene los archivos HTML renderizados por Flask.
+
+- static/: Carpeta destinada a archivos CSS, imágenes y otros recursos estáticos.
+
+- venv/: Entorno virtual con las dependencias del proyecto.
+
+Esta organización facilita el mantenimiento, la escalabilidad y la lectura del código.
+
+# La implementación de rutas en Flask
+
+La implementación de rutas se realizó en el archivo app.py, utilizando el decorador @app.route() que proporciona Flask para definir las URLs de la aplicación.
+
+Cada ruta está asociada a una función que se encarga de renderizar una plantilla HTML específica usando render_template().
+Además, se envía una variable llamada breadcrumb para mostrar la navegación dentro del sitio.
+
+Ejemplo:
+
+- La ruta / muestra la página principal.
+
+- La ruta /sistema-ambiental muestra información sobre el sistema de gestión ambiental.
+
+- La ruta /futuro presenta información relacionada con el futuro del planeta.
+
+- La ruta /tres-r explica el concepto de las 3R.
+
+Esto permite una navegación clara y organizada entre las distintas secciones de la aplicación.
+
+## La integración del diseño responsivo en el frontend
+
+El diseño responsivo se integró utilizando HTML5 y CSS, permitiendo que la aplicación se adapte correctamente a diferentes tamaños de pantalla como computadoras, tablets y dispositivos móviles.
+
+### Para lograrlo:
+
+- Se utilizó la etiqueta <meta name="viewport"> en los archivos HTML.
+
+- Se aplicaron estilos CSS flexibles mediante flexbox.
+
+- Se usaron porcentajes y unidades relativas en lugar de medidas fijas.
+
+- Se organizaron los elementos visuales para que se ajusten automáticamente al tamaño de la pantalla. Gracias a esto, la aplicación mantiene una buena presentación y usabilidad en distintos dispositivos, mejorando la experiencia del usuario.
+
+Integración del frontend con diseño responsivo.
+
+Pruebas de navegación y funcionamiento de cada ruta.
+
+El resultado es una aplicación web funcional desarrollada con Flask, con código organizado, rutas correctamente implementadas y una interfaz adaptable a diferentes dispositivos.
