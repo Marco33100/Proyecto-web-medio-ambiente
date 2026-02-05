@@ -1,0 +1,392 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+  .page-intro {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .page-intro h2 {
+    color: #2d6a4f;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    border: none;
+  }
+
+  .page-intro .subtitle {
+    font-size: 1.2rem;
+    color: #6c757d;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .r-cards {
+    margin-bottom: 4rem;
+  }
+
+  .r-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  .r-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    transition: height 0.3s ease;
+  }
+
+  .r-card:hover::before {
+    height: 100%;
+    opacity: 0.1;
+  }
+
+  .r-card:hover {
+    transform: translateY(-15px) scale(1.03);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Reducir - Azul */
+  .r-card.reducir::before {
+    background: linear-gradient(135deg, #4a90e2, #357abd);
+  }
+
+  .r-card.reducir .r-icon {
+    color: #4a90e2;
+  }
+
+  .r-card.reducir .r-number {
+    background: linear-gradient(135deg, #4a90e2, #357abd);
+  }
+
+  /* Reutilizar - Naranja */
+  .r-card.reutilizar::before {
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+  }
+
+  .r-card.reutilizar .r-icon {
+    color: #f39c12;
+  }
+
+  .r-card.reutilizar .r-number {
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+  }
+
+  /* Reciclar - Verde */
+  .r-card.reciclar::before {
+    background: linear-gradient(135deg, #27ae60, #229954);
+  }
+
+  .r-card.reciclar .r-icon {
+    color: #27ae60;
+  }
+
+  .r-card.reciclar .r-number {
+    background: linear-gradient(135deg, #27ae60, #229954);
+  }
+
+  .r-number {
+    position: absolute;
+    top: -20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 700;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .r-icon {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .r-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #2d6a4f;
+    margin-bottom: 1rem;
+  }
+
+  .r-description {
+    font-size: 1.1rem;
+    color: #6c757d;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+
+  .r-examples {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-top: 1.5rem;
+  }
+
+  .r-examples h6 {
+    color: #2d6a4f;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+  }
+
+  .r-examples ul {
+    margin: 0;
+    padding-left: 1.5rem;
+  }
+
+  .r-examples li {
+    color: #495057;
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
+  }
+
+  .r-examples li::marker {
+    color: #2d6a4f;
+  }
+
+  .image-section {
+    margin-top: 4rem;
+    position: relative;
+  }
+
+  .image-container {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(45, 106, 79, 0.25);
+  }
+
+  .image-container img {
+    width: 100%;
+    transition: transform 0.5s ease;
+  }
+
+  .image-container:hover img {
+    transform: scale(1.05);
+  }
+
+  .image-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(45, 106, 79, 0.9), transparent);
+    padding: 2rem;
+    color: white;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+  }
+
+  .image-container:hover .image-overlay {
+    transform: translateY(0);
+  }
+
+  .image-overlay h4 {
+    color: white;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .image-overlay p {
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0;
+  }
+
+  .impact-section {
+    background: linear-gradient(135deg, #2d6a4f 0%, #40916c 100%);
+    color: white;
+    padding: 3rem;
+    border-radius: 20px;
+    margin-top: 4rem;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(45, 106, 79, 0.3);
+  }
+
+  .impact-section h3 {
+    color: white;
+    margin-bottom: 1.5rem;
+  }
+
+  .impact-section p {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 1.2rem;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .impact-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .impact-stat {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .impact-stat .number {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #74c69d;
+  }
+
+  .impact-stat .label {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.9);
+  }
+</style>
+
+<!-- PAGE INTRO -->
+<div class="page-intro">
+  <h2>
+    <i class="bi bi-recycle me-2"></i>
+    Las 3 R del Cuidado Ambiental
+  </h2>
+  <p class="subtitle">
+    Tres principios fundamentales para un estilo de vida sostenible y responsable con el medio ambiente
+  </p>
+</div>
+
+<!-- R CARDS -->
+<div class="r-cards">
+  <div class="row g-4">
+    <!-- REDUCIR -->
+    <div class="col-md-4">
+      <div class="r-card reducir">
+        <div class="r-number">1</div>
+        <i class="bi bi-dash-circle-fill r-icon"></i>
+        <h3 class="r-title">Reducir</h3>
+        <p class="r-description">
+          Consumir solo lo necesario, evitando el desperdicio y la compra impulsiva.
+          Menos consumo significa menos residuos.
+        </p>
+        <div class="r-examples">
+          <h6><i class="bi bi-lightbulb-fill me-2"></i>Ejemplos prácticos:</h6>
+          <ul>
+            <li>Evitar productos de un solo uso</li>
+            <li>Comprar a granel sin empaques</li>
+            <li>Usar bolsas reutilizables</li>
+            <li>Reducir el consumo de agua y energía</li>
+            <li>Elegir productos con menos empaque</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- REUTILIZAR -->
+    <div class="col-md-4">
+      <div class="r-card reutilizar">
+        <div class="r-number">2</div>
+        <i class="bi bi-arrow-repeat r-icon"></i>
+        <h3 class="r-title">Reutilizar</h3>
+        <p class="r-description">
+          Dar una segunda vida a los objetos antes de desecharlos.
+          La creatividad puede convertir residuos en recursos.
+        </p>
+        <div class="r-examples">
+          <h6><i class="bi bi-lightbulb-fill me-2"></i>Ejemplos prácticos:</h6>
+          <ul>
+            <li>Reparar en lugar de reemplazar</li>
+            <li>Donar ropa y objetos en buen estado</li>
+            <li>Usar frascos como contenedores</li>
+            <li>Crear manualidades con materiales usados</li>
+            <li>Comprar artículos de segunda mano</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECICLAR -->
+    <div class="col-md-4">
+      <div class="r-card reciclar">
+        <div class="r-number">3</div>
+        <i class="bi bi-recycle r-icon"></i>
+        <h3 class="r-title">Reciclar</h3>
+        <p class="r-description">
+          Transformar residuos en nuevos productos mediante procesos industriales.
+          El último paso para cerrar el ciclo.
+        </p>
+        <div class="r-examples">
+          <h6><i class="bi bi-lightbulb-fill me-2"></i>Ejemplos prácticos:</h6>
+          <ul>
+            <li>Separar residuos por tipo de material</li>
+            <li>Llevar papel, cartón y plástico al reciclaje</li>
+            <li>Reciclar aparatos electrónicos</li>
+            <li>Compostar residuos orgánicos</li>
+            <li>Conocer los símbolos de reciclaje</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- IMAGE SECTION -->
+<div class="image-section">
+  <div class="image-container">
+    <img
+      src="{{ url_for('static', filename='images/reciclaje.jpg') }}"
+      alt="Reciclaje"
+    />
+    <div class="image-overlay">
+      <h4><i class="bi bi-info-circle-fill me-2"></i>¿Sabías que...?</h4>
+      <p>
+        Reciclar una tonelada de papel salva aproximadamente 17 árboles y ahorra
+        suficiente energía para alimentar un hogar promedio durante 6 meses.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- IMPACT SECTION -->
+<div class="impact-section">
+  <h3>
+    <i class="bi bi-graph-up-arrow me-2"></i>
+    El Impacto de las 3 R
+  </h3>
+  <p>
+    Al aplicar estos tres principios en nuestra vida diaria, contribuimos significativamente
+    a la preservación del medio ambiente y a la sostenibilidad del planeta.
+  </p>
+  <div class="impact-stats">
+    <div class="impact-stat">
+      <div class="number"><i class="bi bi-tree-fill"></i></div>
+      <div class="label">Salvamos bosques</div>
+    </div>
+    <div class="impact-stat">
+      <div class="number"><i class="bi bi-droplet-fill"></i></div>
+      <div class="label">Ahorramos agua</div>
+    </div>
+    <div class="impact-stat">
+      <div class="number"><i class="bi bi-lightning-fill"></i></div>
+      <div class="label">Reducimos energía</div>
+    </div>
+    <div class="impact-stat">
+      <div class="number"><i class="bi bi-trash2-fill"></i></div>
+      <div class="label">Menos basura</div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

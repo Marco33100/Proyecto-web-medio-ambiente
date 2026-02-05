@@ -1,0 +1,546 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+  .future-hero {
+    position: relative;
+    border-radius: 25px;
+    overflow: hidden;
+    margin-bottom: 4rem;
+    box-shadow: 0 25px 60px rgba(45, 106, 79, 0.3);
+  }
+
+  .future-hero img {
+    width: 100%;
+    filter: brightness(0.7);
+    transition: all 0.5s ease;
+  }
+
+  .future-hero:hover img {
+    transform: scale(1.05);
+    filter: brightness(0.8);
+  }
+
+  .future-hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(45, 106, 79, 0.8), rgba(64, 145, 108, 0.6));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    text-align: center;
+  }
+
+  .future-hero h2 {
+    color: white;
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+    border: none;
+    animation: fadeInDown 1s ease;
+  }
+
+  .future-hero p {
+    color: white;
+    font-size: 1.4rem;
+    max-width: 700px;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);
+    animation: fadeInUp 1s ease;
+  }
+
+  @keyframes fadeInDown {
+    from {
+      opacity: 0;
+      transform: translateY(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .challenge-section {
+    margin-bottom: 4rem;
+  }
+
+  .challenge-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+    border-top: 5px solid #e74c3c;
+    transition: all 0.3s ease;
+  }
+
+  .challenge-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+  }
+
+  .challenge-card h4 {
+    color: #e74c3c;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .challenge-card p {
+    color: #495057;
+    line-height: 1.8;
+    font-size: 1.05rem;
+  }
+
+  .challenge-icon {
+    font-size: 2rem;
+  }
+
+  .solutions-section {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e8f5e9 100%);
+    padding: 3rem;
+    border-radius: 20px;
+    margin-bottom: 3rem;
+  }
+
+  .solutions-section h3 {
+    color: #2d6a4f;
+    text-align: center;
+    margin-bottom: 3rem;
+    font-size: 2rem;
+  }
+
+  .solution-item {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    margin-bottom: 1.5rem;
+    border-left: 5px solid #27ae60;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: start;
+    gap: 1.5rem;
+  }
+
+  .solution-item:hover {
+    transform: translateX(10px);
+    box-shadow: 0 10px 25px rgba(39, 174, 96, 0.2);
+  }
+
+  .solution-icon {
+    font-size: 2.5rem;
+    color: #27ae60;
+    flex-shrink: 0;
+  }
+
+  .solution-content h5 {
+    color: #2d6a4f;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .solution-content p {
+    color: #6c757d;
+    margin: 0;
+    line-height: 1.7;
+  }
+
+  .timeline-section {
+    margin-bottom: 4rem;
+  }
+
+  .timeline-section h3 {
+    color: #2d6a4f;
+    text-align: center;
+    margin-bottom: 3rem;
+    font-size: 2rem;
+  }
+
+  .timeline {
+    position: relative;
+    padding: 2rem 0;
+  }
+
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(to bottom, #2d6a4f, #74c69d);
+    transform: translateX(-50%);
+  }
+
+  .timeline-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 3rem;
+    position: relative;
+  }
+
+  .timeline-item:nth-child(odd) {
+    flex-direction: row;
+  }
+
+  .timeline-item:nth-child(even) {
+    flex-direction: row-reverse;
+  }
+
+  .timeline-content {
+    flex: 1;
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    margin: 0 2rem;
+    transition: all 0.3s ease;
+  }
+
+  .timeline-content:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 35px rgba(45, 106, 79, 0.2);
+  }
+
+  .timeline-year {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #2d6a4f;
+    color: white;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.2rem;
+    box-shadow: 0 5px 20px rgba(45, 106, 79, 0.3);
+    z-index: 10;
+  }
+
+  .timeline-content h5 {
+    color: #2d6a4f;
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+  }
+
+  .timeline-content p {
+    color: #6c757d;
+    margin: 0;
+    line-height: 1.7;
+  }
+
+  .hope-section {
+    background: linear-gradient(135deg, #2d6a4f 0%, #40916c 100%);
+    color: white;
+    padding: 4rem 3rem;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(45, 106, 79, 0.4);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hope-section::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(116, 198, 157, 0.3) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hope-section h3 {
+    color: white;
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hope-section p {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 1.3rem;
+    max-width: 800px;
+    margin: 0 auto 2rem;
+    line-height: 2;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hope-icons {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    font-size: 3rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hope-icons i {
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .hope-icons i:hover {
+    transform: scale(1.3) rotate(10deg);
+    color: #74c69d;
+  }
+
+  @media (max-width: 768px) {
+    .timeline::before {
+      left: 30px;
+    }
+
+    .timeline-item {
+      flex-direction: column !important;
+      padding-left: 60px;
+    }
+
+    .timeline-year {
+      left: 30px;
+    }
+
+    .timeline-content {
+      margin: 0;
+    }
+
+    .future-hero h2 {
+      font-size: 2rem;
+    }
+
+    .future-hero p {
+      font-size: 1.1rem;
+    }
+  }
+</style>
+
+<!-- HERO SECTION -->
+<div class="future-hero">
+  <img
+    src="{{ url_for('static', filename='images/futuro.jpg') }}"
+    alt="El Futuro del Planeta"
+  />
+  <div class="future-hero-overlay">
+    <h2>
+      <i class="bi bi-stars me-2"></i>
+      El Planeta que Dejaremos a Nuestros Hijos
+    </h2>
+    <p>
+      Las decisiones que tomamos hoy impactarán directamente la calidad de vida de
+      las próximas generaciones. El futuro está en nuestras manos.
+    </p>
+  </div>
+</div>
+
+<!-- CHALLENGES SECTION -->
+<div class="challenge-section">
+  <h3 class="text-center mb-5">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+    Desafíos Ambientales Actuales
+  </h3>
+
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="challenge-card">
+        <h4>
+          <i class="bi bi-thermometer-high challenge-icon"></i>
+          Cambio Climático
+        </h4>
+        <p>
+          El aumento de las temperaturas globales está provocando fenómenos meteorológicos
+          extremos, derretimiento de glaciares y aumento del nivel del mar.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="challenge-card">
+        <h4>
+          <i class="bi bi-trash3 challenge-icon"></i>
+          Contaminación
+        </h4>
+        <p>
+          La acumulación de plásticos en océanos, la contaminación del aire y
+          la degradación del suelo amenazan los ecosistemas y la salud humana.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="challenge-card">
+        <h4>
+          <i class="bi bi-tree challenge-icon"></i>
+          Deforestación
+        </h4>
+        <p>
+          La pérdida de bosques reduce la biodiversidad, afecta el ciclo del agua
+          y elimina sumideros naturales de carbono.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="challenge-card">
+        <h4>
+          <i class="bi bi-droplet-half challenge-icon"></i>
+          Escasez de Agua
+        </h4>
+        <p>
+          El agua potable se está convirtiendo en un recurso cada vez más escaso
+          debido al consumo excesivo y la contaminación.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SOLUTIONS SECTION -->
+<div class="solutions-section">
+  <h3>
+    <i class="bi bi-lightbulb-fill me-2"></i>
+    Soluciones para un Futuro Sostenible
+  </h3>
+
+  <div class="solution-item">
+    <i class="bi bi-sun-fill solution-icon"></i>
+    <div class="solution-content">
+      <h5>Energías Renovables</h5>
+      <p>
+        Transición hacia fuentes de energía limpias como solar, eólica e hidráulica
+        para reducir las emisiones de gases de efecto invernadero.
+      </p>
+    </div>
+  </div>
+
+  <div class="solution-item">
+    <i class="bi bi-bicycle solution-icon"></i>
+    <div class="solution-content">
+      <h5>Movilidad Sostenible</h5>
+      <p>
+        Promoción del transporte público, vehículos eléctricos, bicicletas y
+        ciudades diseñadas para peatones.
+      </p>
+    </div>
+  </div>
+
+  <div class="solution-item">
+    <i class="bi bi-recycle solution-icon"></i>
+    <div class="solution-content">
+      <h5>Economía Circular</h5>
+      <p>
+        Modelo económico que busca reducir residuos mediante la reutilización,
+        reparación y reciclaje de productos.
+      </p>
+    </div>
+  </div>
+
+  <div class="solution-item">
+    <i class="bi bi-mortarboard-fill solution-icon"></i>
+    <div class="solution-content">
+      <h5>Educación Ambiental</h5>
+      <p>
+        Concienciar a las nuevas generaciones sobre la importancia de proteger
+        el medio ambiente y vivir de forma sostenible.
+      </p>
+    </div>
+  </div>
+
+  <div class="solution-item">
+    <i class="bi bi-people-fill solution-icon"></i>
+    <div class="solution-content">
+      <h5>Acción Colectiva</h5>
+      <p>
+        Colaboración entre gobiernos, empresas y ciudadanos para implementar
+        políticas ambientales efectivas.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- TIMELINE SECTION -->
+<div class="timeline-section">
+  <h3>
+    <i class="bi bi-clock-history me-2"></i>
+    Visión del Futuro
+  </h3>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-year">2030</div>
+      <div class="timeline-content">
+        <h5>Objetivos de Desarrollo Sostenible</h5>
+        <p>
+          Meta global para lograr ciudades sostenibles, energía limpia accesible
+          y reducción significativa de la pobreza.
+        </p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">2040</div>
+      <div class="timeline-content">
+        <h5>Neutralidad de Carbono</h5>
+        <p>
+          Muchos países habrán alcanzado la neutralidad de carbono mediante
+          energías renovables y captura de CO₂.
+        </p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-year">2050</div>
+      <div class="timeline-content">
+        <h5>Planeta Regenerado</h5>
+        <p>
+          Un mundo donde la tecnología verde, la conservación y la conciencia
+          ambiental han restaurado gran parte de los ecosistemas.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOPE SECTION -->
+<div class="hope-section">
+  <h3>
+    <i class="bi bi-heart-fill me-2"></i>
+    Construyendo el Futuro Juntos
+  </h3>
+  <p>
+    Cada acción cuenta. Cada decisión importa. El futuro del planeta no está escrito,
+    lo estamos escribiendo ahora con nuestras elecciones diarias. Juntos podemos
+    crear un mundo más verde, más limpio y más esperanzador para las generaciones venideras.
+  </p>
+  <div class="hope-icons">
+    <i class="bi bi-globe2" title="Planeta saludable"></i>
+    <i class="bi bi-people" title="Comunidad unida"></i>
+    <i class="bi bi-heart-pulse" title="Vida próspera"></i>
+    <i class="bi bi-brightness-high" title="Futuro brillante"></i>
+    <i class="bi bi-rainbow" title="Esperanza"></i>
+  </div>
+</div>
+
+{% endblock %}

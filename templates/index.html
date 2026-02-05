@@ -1,0 +1,286 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+  .hero-section {
+    background: linear-gradient(135deg, rgba(45, 106, 79, 0.05) 0%, rgba(82, 183, 136, 0.05) 100%);
+    padding: 3rem 2rem;
+    border-radius: 20px;
+    margin-bottom: 3rem;
+  }
+
+  .hero-title {
+    color: #2d6a4f;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    position: relative;
+    display: inline-block;
+  }
+
+  .hero-title::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #74c69d, #52b788);
+    border-radius: 2px;
+  }
+
+  .hero-lead {
+    font-size: 1.3rem;
+    color: #495057;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .hero-image {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(45, 106, 79, 0.2);
+  }
+
+  .hero-image img {
+    transition: transform 0.5s ease;
+  }
+
+  .hero-image:hover img {
+    transform: scale(1.05);
+  }
+
+  .stats-section {
+    background: white;
+    padding: 3rem 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin-top: 3rem;
+  }
+
+  .stat-card {
+    text-align: center;
+    padding: 2rem 1rem;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e8f5e9 100%);
+    transition: all 0.3s ease;
+    margin-bottom: 1rem;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(45, 106, 79, 0.2);
+  }
+
+  .stat-icon {
+    font-size: 3rem;
+    color: #2d6a4f;
+    margin-bottom: 1rem;
+  }
+
+  .stat-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #2d6a4f;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-description {
+    color: #6c757d;
+    font-size: 0.95rem;
+  }
+
+  .call-to-action {
+    background: linear-gradient(135deg, #2d6a4f 0%, #40916c 100%);
+    color: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    text-align: center;
+    margin-top: 3rem;
+    box-shadow: 0 15px 40px rgba(45, 106, 79, 0.3);
+  }
+
+  .call-to-action h3 {
+    color: white;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .call-to-action p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.1rem;
+  }
+
+  .btn-custom {
+    background: white;
+    color: #2d6a4f;
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
+    font-weight: 600;
+    border: none;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .btn-custom:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    background: #74c69d;
+    color: white;
+  }
+
+  .feature-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(116, 198, 157, 0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    color: #2d6a4f;
+    font-weight: 500;
+    margin: 0.3rem;
+    transition: all 0.3s ease;
+  }
+
+  .feature-badge:hover {
+    background: #74c69d;
+    color: white;
+    transform: scale(1.05);
+  }
+</style>
+
+<!-- HERO SECTION -->
+<div class="hero-section">
+  <div class="row align-items-center g-4">
+    <div class="col-md-6">
+      <h1 class="hero-title">
+        <i class="bi bi-globe2 me-2"></i>
+        ¿Por qué es importante cuidar el medio ambiente?
+      </h1>
+      <p class="hero-lead">
+        El medio ambiente es la base de la vida. Protegerlo garantiza bienestar,
+        salud y recursos para las futuras generaciones.
+      </p>
+      <div class="d-flex flex-wrap gap-2">
+        <span class="feature-badge">
+          <i class="bi bi-check-circle-fill"></i> Aire puro
+        </span>
+        <span class="feature-badge">
+          <i class="bi bi-check-circle-fill"></i> Agua limpia
+        </span>
+        <span class="feature-badge">
+          <i class="bi bi-check-circle-fill"></i> Biodiversidad
+        </span>
+        <span class="feature-badge">
+          <i class="bi bi-check-circle-fill"></i> Futuro sostenible
+        </span>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="hero-image">
+        <img
+          src="{{ url_for('static', filename='images/ambiente.jpg') }}"
+          class="img-fluid"
+          alt="Medio Ambiente"
+        />
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS SECTION -->
+<div class="stats-section">
+  <h2 class="text-center mb-5">
+    <i class="bi bi-bar-chart-fill me-2"></i>
+    Nuestro Impacto en el Planeta
+  </h2>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="bi bi-tree-fill"></i>
+        </div>
+        <div class="stat-title">Bosques</div>
+        <div class="stat-description">
+          Los bosques absorben CO₂ y producen el oxígeno que respiramos
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="bi bi-droplet-fill"></i>
+        </div>
+        <div class="stat-title">Agua</div>
+        <div class="stat-description">
+          Solo el 3% del agua del planeta es dulce y apta para consumo
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="bi bi-wind"></i>
+        </div>
+        <div class="stat-title">Aire</div>
+        <div class="stat-description">
+          La calidad del aire afecta directamente nuestra salud
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="bi bi-flower2"></i>
+        </div>
+        <div class="stat-title">Biodiversidad</div>
+        <div class="stat-description">
+          Millones de especies dependen del equilibrio ecológico
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="bi bi-thermometer-sun"></i>
+        </div>
+        <div class="stat-title">Clima</div>
+        <div class="stat-description">
+          El cambio climático es uno de los mayores desafíos actuales
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="bi bi-heart-pulse-fill"></i>
+        </div>
+        <div class="stat-title">Salud</div>
+        <div class="stat-description">
+          Un ambiente sano es fundamental para nuestro bienestar
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CALL TO ACTION -->
+<div class="call-to-action">
+  <h3>
+    <i class="bi bi-hand-thumbs-up-fill me-2"></i>
+    ¡Juntos podemos hacer la diferencia!
+  </h3>
+  <p>
+    Cada pequeña acción cuenta. Comienza hoy a adoptar hábitos más sostenibles
+    y contribuye a un planeta más saludable para todos.
+  </p>
+  <button class="btn-custom">
+    <i class="bi bi-arrow-right-circle-fill"></i>
+    Descubre cómo ayudar
+  </button>
+</div>
+
+{% endblock %}

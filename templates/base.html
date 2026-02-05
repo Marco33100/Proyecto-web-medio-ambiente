@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Conciencia Ambiental - Cuidemos Nuestro Planeta</title>
+    <!-- Bootstrap 5 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary-green: #2d6a4f;
+        --secondary-green: #40916c;
+        --light-green: #52b788;
+        --accent-green: #74c69d;
+        --bg-light: #f8f9fa;
+        --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #f5f7fa 0%, #e8f5e9 100%);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* NAVBAR STYLES */
+      .navbar {
+        background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%) !important;
+        box-shadow: var(--shadow-lg);
+        padding: 1rem 0;
+        transition: all 0.3s ease;
+      }
+
+      .navbar-brand {
+        font-weight: 700;
+        font-size: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: transform 0.3s ease;
+      }
+
+      .navbar-brand:hover {
+        transform: translateY(-2px);
+      }
+
+      .navbar-brand i {
+        font-size: 1.8rem;
+      }
+
+      .nav-link {
+        font-weight: 500;
+        padding: 0.5rem 1rem !important;
+        margin: 0 0.2rem;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .nav-link:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background: white;
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+      }
+
+      .nav-link:hover::after {
+        width: 80%;
+      }
+
+      /* BREADCRUMB STYLES */
+      .breadcrumb {
+        background: white;
+        padding: 1rem 1.5rem;
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        margin-bottom: 0;
+      }
+
+      .breadcrumb-item + .breadcrumb-item::before {
+        content: "→";
+        color: var(--secondary-green);
+      }
+
+      .breadcrumb-item {
+        color: var(--primary-green);
+        font-weight: 500;
+      }
+
+      /* CONTENT CONTAINER */
+      .content-wrapper {
+        flex: 1;
+        padding-bottom: 2rem;
+      }
+
+      .container {
+        animation: fadeIn 0.6s ease-in;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* CARD STYLES */
+      .card {
+        border: none;
+        border-radius: 15px;
+        box-shadow: var(--shadow);
+        transition: all 0.3s ease;
+        overflow: hidden;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      /* IMAGE STYLES */
+      .img-fluid {
+        border-radius: 15px;
+        box-shadow: var(--shadow);
+        transition: all 0.3s ease;
+      }
+
+      .img-fluid:hover {
+        transform: scale(1.02);
+        box-shadow: var(--shadow-lg);
+      }
+
+      /* HEADING STYLES */
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        color: var(--primary-green);
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+        line-height: 1.2;
+      }
+
+      h2 {
+        font-size: 2rem;
+        border-bottom: 3px solid var(--accent-green);
+        padding-bottom: 0.5rem;
+        display: inline-block;
+      }
+
+      /* PARAGRAPH STYLES */
+      p {
+        color: #495057;
+        line-height: 1.8;
+        font-size: 1.05rem;
+      }
+
+      .lead {
+        font-size: 1.25rem;
+        font-weight: 400;
+        color: #6c757d;
+      }
+
+      /* FOOTER STYLES */
+      footer {
+        background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
+        color: white;
+        padding: 3rem 0 1.5rem 0;
+        margin-top: auto;
+        box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .footer-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+      }
+
+      .footer-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .footer-message {
+        font-size: 1.1rem;
+        font-weight: 500;
+        text-align: center;
+        max-width: 600px;
+      }
+
+      .footer-icons {
+        display: flex;
+        gap: 1.5rem;
+        font-size: 1.5rem;
+      }
+
+      .footer-icons i {
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .footer-icons i:hover {
+        color: var(--accent-green);
+        transform: translateY(-3px);
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 1.5rem;
+        margin-top: 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        font-size: 0.9rem;
+        opacity: 0.8;
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2rem;
+        }
+
+        h2 {
+          font-size: 1.5rem;
+        }
+
+        .navbar-brand {
+          font-size: 1.2rem;
+        }
+      }
+
+      /* SCROLL ANIMATION */
+      .scroll-indicator {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--accent-green), var(--light-green));
+        z-index: 9999;
+        transition: width 0.2s ease;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <a class="navbar-brand" href="/">
+          <i class="bi bi-globe-americas"></i>
+          Medio Ambiente
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#menu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="/">
+                <i class="bi bi-house-door me-1"></i>Inicio
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/sistema-ambiental">
+                <i class="bi bi-gear me-1"></i>Sistema Ambiental
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/tres-r">
+                <i class="bi bi-recycle me-1"></i>3 R
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/futuro">
+                <i class="bi bi-stars me-1"></i>Futuro
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- BREADCRUMB -->
+    {% if breadcrumb %}
+    <div class="container mt-4">
+      <nav>
+        <ol class="breadcrumb">
+          {% for item in breadcrumb %}
+          <li class="breadcrumb-item">
+            <i class="bi bi-chevron-right me-1"></i>{{ item }}
+          </li>
+          {% endfor %}
+        </ol>
+      </nav>
+    </div>
+    {% endif %}
+
+    <!-- CONTENIDO -->
+    <div class="content-wrapper">
+      <div class="container mt-4">{% block content %}{% endblock %}</div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-title">
+            <i class="bi bi-leaf"></i>
+            Conciencia Ambiental
+          </div>
+          <div class="footer-message">
+            <i class="bi bi-heart-fill text-danger"></i>
+            Cuidar el planeta es responsabilidad de todos
+            <i class="bi bi-heart-fill text-danger"></i>
+          </div>
+          <div class="footer-icons">
+            <i class="bi bi-tree" title="Planta árboles"></i>
+            <i class="bi bi-water" title="Cuida el agua"></i>
+            <i class="bi bi-sun" title="Energía limpia"></i>
+            <i class="bi bi-recycle" title="Recicla"></i>
+            <i class="bi bi-flower1" title="Protege la biodiversidad"></i>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          &copy; 2026 Medio Ambiente | Juntos por un planeta más verde
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Scroll indicator
+      window.addEventListener("scroll", () => {
+        const winScroll = document.documentElement.scrollTop;
+        const height =
+          document.documentElement.scrollHeight -
+          document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        document.getElementById("scrollIndicator").style.width = scrolled + "%";
+      });
+
+      // Smooth scroll
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth" });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
